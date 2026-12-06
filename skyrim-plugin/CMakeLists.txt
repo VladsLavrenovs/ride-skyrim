@@ -35,6 +35,7 @@ add_commonlibsse_plugin(
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE tomlplusplus::tomlplusplus)
+target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
 target_compile_options(${PROJECT_NAME} PRIVATE /W4 /permissive- /utf-8)
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION "SKSE/Plugins")

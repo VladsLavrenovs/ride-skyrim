@@ -1,10 +1,7 @@
 // Skyrim Cardio Hub: SKSE plugin entry point (Phase 0 skeleton).
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include <RE/Skyrim.h>
-#include <SKSE/SKSE.h>
-
-#include <spdlog/sinks/basic_file_sink.h>
+#include "PCH.h"
 
 #include <memory>
 
