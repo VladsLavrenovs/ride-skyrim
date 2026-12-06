@@ -17,12 +17,12 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Restore vcpkg binary cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: vcpkg-bincache
           key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ hashFiles('skyrim-plugin/vcpkg.json', '.gitmodules', 'skyrim-plugin/lib/commonlibsse-ng/cmake/ports/**') }}
@@ -41,13 +41,38 @@ jobs:
         with:
           arch: x64
 
+      # Job logs need a GitHub login, but annotations are public: on failure, surface the
+      # tail of the output (and any vcpkg port logs) as an error annotation.
       - name: Configure
         working-directory: skyrim-plugin
-        run: cmake --preset release
+        shell: pwsh
+        run: |
+          cmake --preset release 2>&1 | Tee-Object -FilePath ../configure.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build
         working-directory: skyrim-plugin
-        run: cmake --build --preset release
+        shell: pwsh
+        run: |
+          cmake --build --preset release 2>&1 | Tee-Object -FilePath ../build.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Report failure
+        if: failure()
+        shell: pwsh
+        run: |
+          foreach ($f in @("configure.log", "build.log")) {
+            if (Test-Path $f) {
+              $tail = (Get-Content $f -Tail 80) -join "%0A"
+              Write-Output "::error title=$f (tail)::$tail"
+            }
+          }
+          Get-ChildItem -Recurse -Filter "*.log" -Path "$env:VCPKG_ROOT/buildtrees" -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match "^(config|build|install)-.*-(out|err)\.log$" } |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 3 | ForEach-Object {
+              $tail = (Get-Content $_.FullName -Tail 40) -join "%0A"
+              Write-Output "::error title=vcpkg $($_.Name)::$tail"
+            }
 
       - name: Stage artifact
         shell: pwsh
@@ -58,7 +83,7 @@ jobs:
           Copy-Item skyrim-plugin/build/release/CardioHub.pdb $dst -ErrorAction SilentlyContinue
           Copy-Item skyrim-plugin/config/CardioHub.toml $dst
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: CardioHub-skse-${{ github.sha }}
           path: dist/
