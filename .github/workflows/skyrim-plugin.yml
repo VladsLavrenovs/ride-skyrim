@@ -61,11 +61,21 @@ jobs:
         if: failure()
         shell: pwsh
         run: |
+          # Annotations are capped at ~4 KB, so send error lines (plus the FAILED target)
+          # rather than the raw tail, split across several annotations if needed.
           foreach ($f in @("configure.log", "build.log")) {
-            if (Test-Path $f) {
-              $tail = (Get-Content $f -Tail 80) -join "%0A"
-              Write-Output "::error title=$f (tail)::$tail"
+            if (-not (Test-Path $f)) { continue }
+            $lines = Get-Content $f | Where-Object { $_ -match "error|FAILED|fatal|CMake Error" -and $_ -notmatch "^\[\d+/\d+\] Building" }
+            if (-not $lines) { $lines = Get-Content $f -Tail 25 }
+            $chunk = ""; $n = 0
+            foreach ($l in ($lines | Select-Object -First 60)) {
+              $l = $l -replace "D:\\a\\ride-skyrim\\ride-skyrim\\", ""
+              if (($chunk.Length + $l.Length) -gt 3500) {
+                $n++; Write-Output "::error title=$f errors ($n)::$chunk"; $chunk = ""
+              }
+              $chunk += $l + "%0A"
             }
+            if ($chunk) { $n++; Write-Output "::error title=$f errors ($n)::$chunk" }
           }
           Get-ChildItem -Recurse -Filter "*.log" -Path "$env:VCPKG_ROOT/buildtrees" -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -match "^(config|build|install)-.*-(out|err)\.log$" } |
