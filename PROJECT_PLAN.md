@@ -418,7 +418,7 @@ Applies from Phase 0 onward (cheap to do early, expensive to retrofit).
 - Small commits per step; update this plan's phase checkboxes as phases complete.
 
 ## 11. Progress
-- [ ] Phase 0: Repo + CI skeleton
+- [x] Phase 0: Repo + CI skeleton
 - [ ] Phase 1: Device spikes (DirCon, HR, ERG)
 - [ ] Phase 1b: Skyrim movement spike
 - [ ] Phase 2: Hub MVP
