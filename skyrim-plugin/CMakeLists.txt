@@ -20,6 +20,9 @@ set(ENABLE_SKYRIM_AE ON CACHE BOOL "" FORCE)
 set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 add_subdirectory(lib/commonlibsse-ng EXCLUDE_FROM_ALL)
+# The fork only includes its add_commonlibsse_plugin() helper on the prebuilt-binary path;
+# for a source build via add_subdirectory we include it ourselves.
+include(lib/commonlibsse-ng/cmake/CommonLibSSE.cmake)
 
 find_package(tomlplusplus CONFIG REQUIRED)
 
