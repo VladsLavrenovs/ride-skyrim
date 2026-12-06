@@ -1,0 +1,4 @@
+[submodule "skyrim-plugin/lib/commonlibsse-ng"]
+	path = skyrim-plugin/lib/commonlibsse-ng
+	url = https://github.com/alandtse/CommonLibSSE-NG.git
+	branch = ng

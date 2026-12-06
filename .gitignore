@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# Personal hub config (config.example.toml is the committed template)
+hub/config.toml
+
+# Local session logs if run from the repo
+sessions/
+
+# C++ / CMake / vcpkg
+skyrim-plugin/build/
+build/
+vcpkg_installed/
+out/
+.vs/
+CMakeUserPresets.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

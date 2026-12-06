@@ -1,0 +1,8 @@
+# Skyrim Cardio Hub: SKSE plugin settings.
+# Deployed to Data/SKSE/Plugins/CardioHub.toml
+
+[network]
+listen_port = 47800         # hub -> Skyrim live packets
+hub_host = "127.0.0.1"      # where telemetry is sent (hub machine IP in split mode)
+telemetry_port = 47801
+stale_after_s = 2.0         # no packet for this long -> coast to a stop
