@@ -10,3 +10,6 @@
 #include <SKSE/SKSE.h>
 
 #include <spdlog/sinks/basic_file_sink.h>
+
+// The generated plugin-info file uses "..."sv literals and expects this at global scope.
+using namespace std::literals;
