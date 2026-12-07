@@ -16,7 +16,8 @@
       "features": ["wchar"]
     },
     "xbyak",
-    "tomlplusplus"
+    "tomlplusplus",
+    "nlohmann-json"
   ],
   "overrides": []
 }

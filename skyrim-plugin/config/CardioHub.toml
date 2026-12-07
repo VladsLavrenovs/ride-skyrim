@@ -2,7 +2,18 @@
 # Deployed to Data/SKSE/Plugins/CardioHub.toml
 
 [network]
-listen_port = 47800         # hub -> Skyrim live packets
-hub_host = "127.0.0.1"      # where telemetry is sent (hub machine IP in split mode)
-telemetry_port = 47801
-stale_after_s = 2.0         # no packet for this long -> coast to a stop
+listen_port = 47800         # hub -> Skyrim live packets (allow SkyrimSE.exe in the firewall)
+stale_after_s = 2.0         # no packet for this long -> character stops
+release_after_s = 10.0      # no packet for this long -> SpeedMult goes back to normal
+
+[movement]
+enabled = true
+world_scale = 1.0           # real metres per in-game metre; 4 = routes take 4x longer
+kmh_at_speedmult_100 = 20.0 # initial guess; replace with the value measured in Phase 1b
+units_per_meter = 70.0      # 1 Skyrim unit ~= 1.428 cm (verify in Phase 1b)
+min_speedmult = 0.0
+max_speedmult = 500.0
+
+[calibration]
+csv = true                  # writes CardioHub_calibration.csv next to CardioHub.log
+csv_hz = 5.0

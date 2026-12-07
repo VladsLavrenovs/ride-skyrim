@@ -11,5 +11,15 @@
 
 #include <spdlog/sinks/basic_file_sink.h>
 
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <deque>
+#include <format>
+#include <fstream>
+#include <memory>
+#include <optional>
+#include <string>
+
 // The generated plugin-info file uses "..."sv literals and expects this at global scope.
 using namespace std::literals;
