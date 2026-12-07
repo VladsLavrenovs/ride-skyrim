@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "UdpListener.h"
 
-#define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
+// WIN32_LEAN_AND_MEAN and NOMINMAX are set for the whole target in CMakeLists.txt.
 #include <winsock2.h>
 #include <ws2tcpip.h>
 

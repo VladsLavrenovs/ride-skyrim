@@ -49,6 +49,9 @@ target_link_libraries(
 		ws2_32
 )
 target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
+# Something in the PCH chain includes windows.h; without these it drags in the old winsock.h,
+# which then clashes with winsock2.h in UdpListener.cpp.
+target_compile_definitions(${PROJECT_NAME} PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
 target_compile_options(${PROJECT_NAME} PRIVATE /W4 /permissive- /utf-8)
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION "SKSE/Plugins")
